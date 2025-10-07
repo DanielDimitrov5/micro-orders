@@ -1,0 +1,47 @@
+services:
+  products.api:
+    image: mcr.microsoft.com/dotnet/sdk:8.0
+    working_dir: /src
+    volumes:
+      - ./products.api:/src
+      - ~/.nuget/packages:/root/.nuget/packages
+    command: bash -lc "dotnet restore && dotnet watch run --non-interactive --urls http://0.0.0.0:8080"
+    environment:
+      - DOTNET_USE_POLLING_FILE_WATCHER=1
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__Default=Server=sqlserver;Database=ProductsDb;User Id=sa;Password=Your_strong_password123;TrustServerCertificate=true;
+
+  customers.api:
+    image: mcr.microsoft.com/dotnet/sdk:8.0
+    working_dir: /src
+    volumes:
+      - ./customers.api:/src
+      - ~/.nuget/packages:/root/.nuget/packages
+    command: bash -lc "dotnet restore && dotnet watch run --non-interactive --urls http://0.0.0.0:8080"
+    environment:
+      - DOTNET_USE_POLLING_FILE_WATCHER=1
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__Default=Server=sqlserver;Database=CustomersDb;User Id=sa;Password=Your_strong_password123;TrustServerCertificate=true;
+
+  orders.api:
+    image: mcr.microsoft.com/dotnet/sdk:8.0
+    working_dir: /src
+    volumes:
+      - ./orders.api:/src
+      - ~/.nuget/packages:/root/.nuget/packages
+    command: bash -lc "dotnet restore && dotnet watch run --non-interactive --urls http://0.0.0.0:8080"
+    environment:
+      - DOTNET_USE_POLLING_FILE_WATCHER=1
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__Default=Server=sqlserver;Database=OrdersDb;User Id=sa;Password=Your_strong_password123;TrustServerCertificate=true;
+
+  gateway:
+    image: mcr.microsoft.com/dotnet/sdk:8.0
+    working_dir: /src
+    volumes:
+      - ./gateway:/src
+      - ~/.nuget/packages:/root/.nuget/packages
+    command: bash -lc "dotnet restore && dotnet watch run --non-interactive --urls http://0.0.0.0:8080"
+    environment:
+      - DOTNET_USE_POLLING_FILE_WATCHER=1
+      - ASPNETCORE_URLS=http://+:8080
