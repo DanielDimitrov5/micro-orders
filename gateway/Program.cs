@@ -31,8 +31,6 @@ builder.Services
         {
             string token = issuerSvc.Issue(svc);
 
-            Console.WriteLine(token);
-
             transformContext.ProxyRequest.Headers.Remove("Authorization");
             transformContext.ProxyRequest.Headers.Add("Authorization", $"Bearer {token}");
             return ValueTask.CompletedTask;
